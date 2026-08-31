@@ -1,0 +1,724 @@
+<title>Journée Formation N</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --ink: #0C1F3F;
+  --body: #2D3A4F;
+  --muted: #64748B;
+  --accent: #1D4ED8;
+  --accent-soft: #EFF4FF;
+  --ground: #F0F4FF;
+  --surface: #FFFFFF;
+  --border: #DDE3EE;
+  --sidebar-bg: #0C1F3F;
+  --success: #16A34A;
+  --success-soft: #DCFCE7;
+  --warn: #D97706;
+  --warn-soft: #FEF3C7;
+  --tag-v-bg:#EFF4FF; --tag-v:#1D4ED8;
+  --tag-c-bg:#ECFDF5; --tag-c:#166534;
+  --tag-m-bg:#FFF7ED; --tag-m:#9A3412;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E2EAFF; --body:#9DB3CC; --muted:#5E738A;
+    --accent:#5B8DF5; --accent-soft:#162244;
+    --ground:#0D1626; --surface:#111F35; --border:#1A2D45;
+    --sidebar-bg:#08111F;
+    --success:#4ADE80; --success-soft:#052813;
+    --warn:#FBBF24; --warn-soft:#2A1500;
+    --tag-v-bg:#162244; --tag-v:#7FAAFF;
+    --tag-c-bg:#052813; --tag-c:#4ADE80;
+    --tag-m-bg:#2A1200; --tag-m:#FB923C;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E2EAFF; --body:#9DB3CC; --muted:#5E738A;
+  --accent:#5B8DF5; --accent-soft:#162244;
+  --ground:#0D1626; --surface:#111F35; --border:#1A2D45;
+  --sidebar-bg:#08111F;
+  --success:#4ADE80; --success-soft:#052813;
+  --warn:#FBBF24; --warn-soft:#2A1500;
+  --tag-v-bg:#162244; --tag-v:#7FAAFF;
+  --tag-c-bg:#052813; --tag-c:#4ADE80;
+  --tag-m-bg:#2A1200; --tag-m:#FB923C;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body);
+  background: var(--ground);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.s-logo {
+  padding: 22px 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.s-brand {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 800; color: #fff; letter-spacing: -.01em;
+}
+.s-sub { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+.s-new {
+  display: flex; align-items: center; gap: 8px;
+  width: calc(100% - 24px); margin: 14px 12px 6px;
+  padding: 9px 14px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: #fff; font: 600 12.5px 'Inter', sans-serif;
+  cursor: pointer; transition: background .15s; flex-shrink: 0;
+}
+.s-new:hover { background: rgba(255,255,255,0.15); }
+
+.s-label {
+  padding: 10px 20px 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.28);
+  flex-shrink: 0;
+}
+
+.s-list { padding: 4px 10px 20px; }
+
+.s-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  color: rgba(255,255,255,0.65); transition: background .12s; margin-bottom: 2px;
+}
+.s-item:hover { background: rgba(255,255,255,0.06); }
+.s-item.active { background: rgba(255,255,255,0.12); color: #fff; }
+.s-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-date { font-size: 10.5px; opacity: .4; margin-top: 1px; }
+.s-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px; flex-shrink: 0;
+}
+.b-ok  { background: rgba(74,222,128,.18); color: #4ADE80; }
+.b-warn{ background: rgba(251,191,36,.18); color: #FBBF24; }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  min-width: 0;
+  background: var(--ground);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty state (before selecting) */
+.empty-wrap {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 20px;
+}
+.empty {
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.empty-icon { font-size: 2.2rem; opacity: .3; }
+.empty-t { font-weight: 600; color: var(--ink); font-size: 15px; }
+.empty-s { font-size: 13px; color: var(--muted); max-width: 260px; }
+
+/* Panel header */
+.panel-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 28px 0;
+  flex-shrink: 0;
+}
+.ph-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.ph-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem; font-weight: 800; color: var(--ink);
+}
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 11px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600;
+}
+.p-ok   { background: var(--success-soft); color: var(--success); }
+.p-warn { background: var(--warn-soft);    color: var(--warn); }
+
+.tabs { display: flex; }
+.tab {
+  padding: 9px 18px; font-size: 13px; font-weight: 600;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all .15s;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Panel body */
+.panel-body {
+  padding: 26px 28px 60px;
+  background: var(--ground);
+}
+
+/* Forms */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; }
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg.full { grid-column: 1 / -1; }
+.flabel {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 5px;
+}
+.tag-il {
+  display: inline-flex; align-items: center;
+  font-size: 9.5px; font-weight: 700; border-radius: 4px;
+  padding: 1px 5px; letter-spacing: .02em;
+}
+.tg-v { background: var(--tag-v-bg); color: var(--tag-v); }
+.tg-c { background: var(--tag-c-bg); color: var(--tag-c); }
+.tg-m { background: var(--tag-m-bg); color: var(--tag-m); }
+
+.finput {
+  padding: 9px 13px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; font: 14px 'Inter', sans-serif; color: var(--ink);
+  transition: border-color .15s; outline: none; width: 100%;
+}
+.finput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+.finput::placeholder { color: var(--muted); opacity: .45; }
+textarea.finput { resize: vertical; min-height: 68px; line-height: 1.5; }
+
+.save-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 22px; padding: 9px 20px;
+  background: var(--accent); color: #fff; border: none;
+  border-radius: 8px; font: 600 13.5px 'Inter', sans-serif;
+  cursor: pointer; transition: opacity .15s;
+}
+.save-btn:hover { opacity: .88; }
+
+/* Checklist */
+.progress-wrap {
+  background: var(--border); border-radius: 999px;
+  height: 3px; margin-bottom: 22px;
+}
+.progress-fill {
+  height: 100%; background: var(--accent);
+  border-radius: 999px; transition: width .35s;
+}
+.cl-section { margin-bottom: 24px; }
+.cl-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.cl-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--ink);
+}
+.cl-meta { display: flex; align-items: center; gap: 8px; }
+.cl-count { font-size: 11px; color: var(--muted); }
+.cl-timing {
+  font-size: 10.5px; font-weight: 600; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 2px 9px;
+}
+.cl-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; margin-bottom: 5px; cursor: pointer;
+  transition: border-color .15s; user-select: none;
+}
+.cl-item:hover { border-color: var(--accent); }
+.cl-item.done { opacity: .5; }
+.cl-item.done .cl-name { text-decoration: line-through; }
+.cl-box {
+  width: 17px; height: 17px; border: 2px solid var(--border);
+  border-radius: 5px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s; background: var(--surface);
+}
+.cl-item.done .cl-box { background: var(--success); border-color: var(--success); }
+.cl-name { flex: 1; font-size: 13px; color: var(--body); }
+.cl-who {
+  font-size: 10.5px; color: var(--muted);
+  background: var(--ground); border: 1px solid var(--border);
+  border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+}
+
+/* Modal */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55);
+  z-index: 100; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface); border-radius: 14px; padding: 26px;
+  width: 400px; max-width: calc(100vw - 32px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
+  transform: translateY(8px); transition: transform .2s;
+}
+.overlay.open .modal { transform: translateY(0); }
+.modal-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 18px;
+}
+.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+.btn-sec {
+  padding: 8px 16px; background: var(--ground);
+  border: 1px solid var(--border); border-radius: 8px;
+  font: 600 12.5px 'Inter', sans-serif; color: var(--body); cursor: pointer;
+}
+.btn-pri {
+  padding: 8px 16px; background: var(--accent); border: none;
+  border-radius: 8px; font: 600 12.5px 'Inter', sans-serif; color: #fff; cursor: pointer;
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; right: 20px;
+  background: var(--ink); color: #fff;
+  padding: 9px 16px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 500; z-index: 200;
+  opacity: 0; transform: translateY(6px);
+  transition: all .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; min-height: 0; position: relative; }
+  .s-list { max-height: 160px; }
+  .main { min-height: 0; }
+  .form-grid { grid-template-columns: 1fr; }
+  .panel-body { padding: 18px 16px 40px; }
+  .panel-header { padding: 18px 16px 0; }
+}
+</style>
+
+<div style="display:flex;min-height:100vh">
+  <aside class="sidebar">
+    <div class="s-logo">
+      <div class="s-brand">Sintegra Institute</div>
+      <div class="s-sub">Process — Formation présentielle</div>
+    </div>
+    <button class="s-new" onclick="openModal()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      Nouvelle journée
+    </button>
+    <div class="s-label">Journées</div>
+    <div class="s-list" id="sList"></div>
+  </aside>
+
+  <div class="main" id="main"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal">
+    <div class="modal-title">Nouvelle journée de formation</div>
+    <div class="fg" style="margin-bottom:12px">
+      <label class="flabel">Nom</label>
+      <input class="finput" id="mNom" placeholder="ex: Journée 2">
+    </div>
+    <div class="modal-row">
+      <div class="fg">
+        <label class="flabel">Date</label>
+        <input class="finput" id="mDate" type="date">
+      </div>
+      <div class="fg">
+        <label class="flabel">Horaire</label>
+        <input class="finput" id="mHoraire" placeholder="19h → 21h">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sec" onclick="closeModal()">Annuler</button>
+      <button class="btn-pri" onclick="createJ()">Créer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Definitions ───────────────────────────────────────────────────────────────
+
+var FIELDS = [
+  {id:'date',       label:'Date',                tag:'v', ph:'ex : 15 septembre 2026'},
+  {id:'horaire',    label:'Horaire',             tag:'v', ph:'19h → 21h'},
+  {id:'frequence',  label:'Fréquence',      tag:'c', ph:'Tous les 2 jours…'},
+  {id:'lieu',       label:'Lieu',                tag:'v', ph:'Salle, adresse…'},
+  {id:'formateur',  label:'Formateur principal', tag:'v', ph:'Nom du formateur'},
+  {id:'adjoint',    label:'Formateur adjoint',   tag:'v', ph:'Nom de l’adjoint'},
+  {id:'programme',  label:'Programme',           tag:'v', ph:'Thème / contenu de la journée'},
+  {id:'slides',     label:'Slides / Supports',   tag:'m', ph:'Description des supports'},
+  {id:'nb_part',    label:'Nb participants',      tag:'v', ph:'ex : 12'},
+  {id:'logistique', label:'Équipe logistique', tag:'c', ph:'Membres responsables'},
+  {id:'pause',      label:'Pause & expérience', tag:'m', ph:'Café + jus + snacks…', full:1},
+  {id:'notes',      label:'Notes / Remarques',   tag:'m', ph:'Observations, points à améliorer…', full:1, ta:1},
+];
+
+var CL = [
+  {cat:'Avant la formation', timing:'J−77 à J−2', items:[
+    {id:'c01', label:'Date et horaire confirmés', who:'Saber'},
+    {id:'c02', label:'Lieu / salle confirmé et préparé', who:'Logistique'},
+    {id:'c03', label:'Formateur principal confirmé disponible', who:'Saber'},
+    {id:'c04', label:'Formateur adjoint confirmé disponible', who:'Saber'},
+    {id:'c05', label:'Programme de la journée validé avec l’équipe', who:'Haythem'},
+    {id:'c06', label:'Slides vérifiées, à jour et disponibles', who:'Haythem'},
+    {id:'c07', label:'Liste des participants finalisée', who:'Saber'},
+    {id:'c08', label:'Inscriptions des participants confirmées', who:'Saber'},
+    {id:'c09', label:'Communication envoyée (date, horaire, lieu)', who:'Amine'},
+    {id:'c10', label:'Équipe logistique briefée sur la journée', who:'Saber'},
+    {id:'c11', label:'Plan B défini si formateur principal absent', who:'Saber'},
+  ]},
+  {cat:'Veille', timing:'J−1', items:[
+    {id:'c12', label:'Rappel envoyé aux participants (WhatsApp / email)', who:'Amine'},
+    {id:'c13', label:'Pause café organisée (café + jus + snacks)', who:'Logistique'},
+    {id:'c14', label:'Jeux de société préparés pour la pause', who:'Logistique'},
+    {id:'c15', label:'Salle préparée (chaises, tables, disposition)', who:'Logistique'},
+    {id:'c16', label:'Matériel technique vérifié (projecteur, wifi, prises)', who:'Haythem'},
+    {id:'c17', label:'Feuille d’émargement imprimée', who:'Saber'},
+    {id:'c18', label:'Formateur confirmé pour le lendemain', who:'Saber'},
+  ]},
+  {cat:'Jour J — Avant le début', timing:'H−30 min', items:[
+    {id:'c19', label:'Équipe sur place 30 min avant les participants', who:'Équipe'},
+    {id:'c20', label:'Salle setup — projecteur allumé, slides chargées', who:'Haythem'},
+    {id:'c21', label:'Connexion wifi testée et prête à partager', who:'Haythem'},
+    {id:'c22', label:'Pause café en place et accessible', who:'Logistique'},
+    {id:'c23', label:'Accueil et enregistrement des participants', who:'Amine'},
+    {id:'c24', label:'Formateur prêt à démarrer à l’heure', who:'Haythem'},
+  ]},
+  {cat:'Clôture', timing:'Fin de journée', items:[
+    {id:'c25', label:'Feedbacks recueillis (formulaire ou oral)', who:'Saber'},
+    {id:'c26', label:'Feuille d’émargement signée par tous les présents', who:'Saber'},
+    {id:'c27', label:'Prochaine journée annoncée aux participants', who:'Haythem'},
+    {id:'c28', label:'Debriefing équipe (5–10 min)', who:'Équipe'},
+  ]},
+  {cat:'Post-formation', timing:'J+1 à J+3', items:[
+    {id:'c29', label:'Récapitulatif de la journée envoyé aux participants', who:'Amine'},
+    {id:'c30', label:'Supports archivés dans le dossier partagé', who:'Haythem'},
+    {id:'c31', label:'Feedbacks analysés — note de synthèse rédigée', who:'Saber'},
+    {id:'c32', label:'Corrections et améliorations identifiées', who:'Équipe'},
+    {id:'c33', label:'Préparation Journée N+1 lancée', who:'Équipe'},
+  ]},
+];
+
+var ALL_IDS = [];
+CL.forEach(function(s){ s.items.forEach(function(i){ ALL_IDS.push(i.id); }); });
+var TOTAL = ALL_IDS.length; // 33
+
+var TAGMAP = {v:'Variable', c:'Constant', m:'Mixte'};
+
+// ── State ─────────────────────────────────────────────────────────────────────
+
+var KEY = 'sintegra-form-v4';
+
+function loadState() {
+  try { var d = localStorage.getItem(KEY); return d ? JSON.parse(d) : null; } catch(e) { return null; }
+}
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+}
+
+function freshCheck() {
+  var o = {};
+  ALL_IDS.forEach(function(id){ o[id] = false; });
+  return o;
+}
+
+function makeJ1() {
+  return {
+    id: 1, nom: 'Journée 1',
+    infos: {
+      date: '', horaire: '19h → 21h',
+      frequence: 'Tous les 2 jours (semaine présentielle)',
+      lieu: 'Villa de Saber, La Soukra — Salon',
+      formateur: 'Haythem', adjoint: 'Amine',
+      programme: 'Construire le Jumeau Numérique',
+      slides: 'Support confidentiel — développé par le formateur',
+      nb_part: '', logistique: 'Membres de Sintegra',
+      pause: 'Café + jus + snacks + jeux de société',
+      notes: '',
+    },
+    checklist: freshCheck(),
+  };
+}
+
+var S = loadState();
+if (!S || !S.journees || !S.journees.length) {
+  S = { journees: [makeJ1()], activeId: 1, nextId: 2 };
+  saveState();
+}
+// ensure activeId points to a real journée
+if (!S.journees.find(function(j){ return j.id === S.activeId; })) {
+  S.activeId = S.journees[0].id;
+}
+
+var currentTab = 'infos';
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getJ() {
+  return S.journees.find(function(j){ return j.id === S.activeId; }) || null;
+}
+
+function nDone(j) {
+  return ALL_IDS.filter(function(id){ return j.checklist[id]; }).length;
+}
+
+// ── Render sidebar ────────────────────────────────────────────────────────────
+
+function renderSidebar() {
+  var html = '';
+  S.journees.forEach(function(j) {
+    var n = nDone(j);
+    var ok = n === TOTAL;
+    var active = j.id === S.activeId ? ' active' : '';
+    html += '<div class="s-item' + active + '" onclick="selectJ(' + j.id + ')">'
+      + '<div style="min-width:0;overflow:hidden">'
+      + '<div class="s-name">' + esc(j.nom) + '</div>'
+      + (j.infos.date ? '<div class="s-date">' + esc(j.infos.date) + '</div>' : '')
+      + '</div>'
+      + '<span class="s-badge ' + (ok ? 'b-ok' : 'b-warn') + '">' + n + '/' + TOTAL + '</span>'
+      + '</div>';
+  });
+  document.getElementById('sList').innerHTML = html;
+}
+
+// ── Render main ───────────────────────────────────────────────────────────────
+
+function renderMain() {
+  var mainEl = document.getElementById('main');
+  var j = getJ();
+
+  if (!j) {
+    mainEl.innerHTML = '<div class="empty-wrap"><div class="empty">'
+      + '<div class="empty-icon">📋</div>'
+      + '<div class="empty-t">Sélectionner une journée</div>'
+      + '<div class="empty-s">Choisissez une journée dans la liste ou créez-en une nouvelle.</div>'
+      + '</div></div>';
+    return;
+  }
+
+  var n = nDone(j);
+  var ok = n === TOTAL;
+  var pct = Math.round(n / TOTAL * 100);
+
+  // Header
+  var header = '<div class="panel-header">'
+    + '<div class="ph-row">'
+    + '<div class="ph-title">' + esc(j.nom) + '</div>'
+    + '<span class="status-pill ' + (ok ? 'p-ok' : 'p-warn') + '">'
+    + (ok ? '✓ Tout est prêt' : (TOTAL - n) + ' élément' + (TOTAL - n > 1 ? 's' : '') + ' manquant' + (TOTAL - n > 1 ? 's' : ''))
+    + '</span>'
+    + '</div>'
+    + '<div class="tabs">'
+    + '<div class="tab' + (currentTab === 'infos' ? ' active' : '') + '" onclick="switchTab(\'infos\')">Informations</div>'
+    + '<div class="tab' + (currentTab === 'cl' ? ' active' : '') + '" onclick="switchTab(\'cl\')">Checklist (' + n + '/' + TOTAL + ')</div>'
+    + '</div>'
+    + '</div>';
+
+  var body = '';
+
+  if (currentTab === 'infos') {
+    var fields = '';
+    FIELDS.forEach(function(f) {
+      var val = esc(j.infos[f.id] || '');
+      var tagHtml = '<span class="tag-il tg-' + f.tag + '">' + TAGMAP[f.tag] + '</span>';
+      var inp = f.ta
+        ? '<textarea class="finput" data-f="' + f.id + '" placeholder="' + f.ph + '" rows="3">' + val + '</textarea>'
+        : '<input class="finput" data-f="' + f.id + '" value="' + val + '" placeholder="' + esc(f.ph) + '">';
+      fields += '<div class="fg' + (f.full ? ' full' : '') + '">'
+        + '<label class="flabel">' + f.label + tagHtml + '</label>'
+        + inp
+        + '</div>';
+    });
+
+    body = '<div class="panel-body">'
+      + '<div class="form-grid">' + fields + '</div>'
+      + '<button class="save-btn" onclick="saveInfos(' + j.id + ')">'
+      + '<svg width="13" height="11" viewBox="0 0 13 11" fill="none"><path d="M1.5 5.5L5 9L11.5 2" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      + ' Enregistrer'
+      + '</button>'
+      + '</div>';
+  } else {
+    var cl = '<div class="progress-wrap"><div class="progress-fill" id="pbar" style="width:' + pct + '%"></div></div>';
+    CL.forEach(function(sec) {
+      var sc = sec.items.filter(function(i){ return j.checklist[i.id]; }).length;
+      cl += '<div class="cl-section">'
+        + '<div class="cl-head">'
+        + '<div class="cl-title">' + sec.cat + '</div>'
+        + '<div class="cl-meta">'
+        + '<span class="cl-count">' + sc + '/' + sec.items.length + '</span>'
+        + '<span class="cl-timing">' + sec.timing + '</span>'
+        + '</div></div>';
+      sec.items.forEach(function(i) {
+        var done = j.checklist[i.id];
+        var chk = done
+          ? '<svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          : '';
+        cl += '<div class="cl-item' + (done ? ' done' : '') + '" onclick="toggleCL(' + j.id + ',\'' + i.id + '\')">'
+          + '<div class="cl-box">' + chk + '</div>'
+          + '<span class="cl-name">' + esc(i.label) + '</span>'
+          + '<span class="cl-who">' + esc(i.who) + '</span>'
+          + '</div>';
+      });
+      cl += '</div>';
+    });
+    body = '<div class="panel-body">' + cl + '</div>';
+  }
+
+  mainEl.innerHTML = header + body;
+}
+
+function render() {
+  renderSidebar();
+  renderMain();
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+
+function selectJ(id) {
+  S.activeId = id;
+  currentTab = 'infos';
+  render();
+}
+
+function switchTab(t) {
+  currentTab = t;
+  renderMain();
+}
+
+function saveInfos(jid) {
+  var j = S.journees.find(function(x){ return x.id === jid; });
+  if (!j) return;
+  var els = document.querySelectorAll('[data-f]');
+  for (var i = 0; i < els.length; i++) {
+    j.infos[els[i].getAttribute('data-f')] = els[i].value;
+  }
+  saveState();
+  renderSidebar();
+  showToast('Enregistré ✓');
+}
+
+function toggleCL(jid, itemId) {
+  var j = S.journees.find(function(x){ return x.id === jid; });
+  if (!j) return;
+  j.checklist[itemId] = !j.checklist[itemId];
+  saveState();
+
+  // Update DOM in-place (fast, no full re-render)
+  var selector = '[onclick="toggleCL(' + jid + ',\'' + itemId + '\')"]';
+  var el = document.querySelector(selector);
+  if (el) {
+    var done = j.checklist[itemId];
+    if (done) el.classList.add('done'); else el.classList.remove('done');
+    el.querySelector('.cl-box').innerHTML = done
+      ? '<svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.5 6L8 1" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : '';
+    // update progress + counts
+    var n = nDone(j);
+    var pbar = document.getElementById('pbar');
+    if (pbar) pbar.style.width = Math.round(n / TOTAL * 100) + '%';
+    var pill = document.querySelector('.status-pill');
+    if (pill) {
+      var rem = TOTAL - n;
+      pill.className = 'status-pill ' + (n === TOTAL ? 'p-ok' : 'p-warn');
+      pill.textContent = n === TOTAL ? '✓ Tout est prêt'
+        : rem + ' élément' + (rem > 1 ? 's' : '') + ' manquant' + (rem > 1 ? 's' : '');
+    }
+    var tabs = document.querySelectorAll('.tab');
+    if (tabs[1]) tabs[1].textContent = 'Checklist (' + n + '/' + TOTAL + ')';
+    // update section count
+    for (var s = 0; s < CL.length; s++) {
+      var sec = CL[s];
+      var found = false;
+      for (var k = 0; k < sec.items.length; k++) { if (sec.items[k].id === itemId) { found = true; break; } }
+      if (!found) continue;
+      var sc = sec.items.filter(function(i){ return j.checklist[i.id]; }).length;
+      var secEl = el.closest('.cl-section');
+      if (secEl) { var cnt = secEl.querySelector('.cl-count'); if (cnt) cnt.textContent = sc + '/' + sec.items.length; }
+    }
+  }
+  renderSidebar();
+}
+
+function openModal() {
+  document.getElementById('mNom').value = 'Journée ' + S.nextId;
+  document.getElementById('mDate').value = '';
+  document.getElementById('mHoraire').value = '19h → 21h';
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(function(){ document.getElementById('mNom').focus(); }, 80);
+}
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+function bgClose(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
+
+function createJ() {
+  var nom = (document.getElementById('mNom').value || '').trim() || ('Journée ' + S.nextId);
+  var j = {
+    id: S.nextId++, nom: nom,
+    infos: {
+      date: document.getElementById('mDate').value,
+      horaire: document.getElementById('mHoraire').value || '19h → 21h',
+      frequence: 'Tous les 2 jours (semaine présentielle)',
+      lieu: 'Villa de Saber, La Soukra — Salon',
+      formateur: 'Haythem', adjoint: 'Amine',
+      programme: '',
+      slides: 'Support confidentiel — développé par le formateur',
+      nb_part: '', logistique: 'Membres de Sintegra',
+      pause: 'Café + jus + snacks + jeux de société',
+      notes: '',
+    },
+    checklist: freshCheck(),
+  };
+  S.journees.push(j);
+  S.activeId = j.id;
+  currentTab = 'infos';
+  saveState();
+  closeModal();
+  render();
+  showToast(nom + ' créée');
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2000);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+render();
+</script>
